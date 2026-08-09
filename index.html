@@ -192,6 +192,24 @@
   }
   .bio-text{ font-size:15px; line-height:1.7; color:var(--ink); }
 
+  .highlight-btn{
+    display:inline-flex; align-items:center; gap:9px;
+    margin-top:16px;
+    background:var(--navy); color:#fff;
+    font-family:'Oswald',sans-serif; font-size:13px; letter-spacing:1px; text-transform:uppercase;
+    padding:12px 20px; border-radius:5px;
+    text-decoration:none;
+    transition:background 0.15s ease, transform 0.15s ease;
+  }
+  .highlight-btn:hover{ background:var(--gold); color:var(--navy-deep); transform:translateY(-1px); }
+  .highlight-btn-icon{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:20px; height:20px; border-radius:50%;
+    background:var(--gold); color:var(--navy-deep);
+    font-size:9px;
+  }
+  .highlight-btn:hover .highlight-btn-icon{ background:var(--navy); color:var(--gold-bright); }
+
   table.highlights{ width:100%; border-collapse:collapse; font-size:14px; }
   table.highlights th{
     text-align:left; font-family:'Oswald',sans-serif; font-weight:500;
@@ -419,6 +437,10 @@
     <section id="overview">
       <div class="sec-head"><span class="bar"></span><h2>Overview</h2></div>
       <p class="bio-text" contenteditable="false" id="c-bio">Oreoluwa Akintaju is a 6'3" combo guard/small forward out of Lagos, Nigeria, known for perimeter shooting and shot creation. A final-year Computer Engineering student at Federal University Oye-Ekiti (FUOYE), Oreoluwa serves as Assistant Captain of the FUOYE Basketball Team and founded the Ikole 3x3 Basketball League, where he captains the Timberwolves. Oreoluwa is pursuing a student-athlete pathway into a Master's program in Intelligent Systems, combining elite on-court production with engineering-level analytical rigor.</p>
+
+      <a href="https://www.youtube.com/@oreoluwaakintaju82" target="_blank" rel="noopener" class="highlight-btn">
+        <span class="highlight-btn-icon">&#9654;</span> Watch Highlights on YouTube
+      </a>
 
       <div class="sec-head" style="margin-top:30px;"><span class="bar"></span><h2>Playing Background</h2></div>
       <ul class="plist" contenteditable="false" id="c-playing">
