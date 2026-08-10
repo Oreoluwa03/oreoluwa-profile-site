@@ -168,9 +168,15 @@
   .tabs-inner{
     max-width:1080px; margin:0 auto; padding:0 28px;
     display:flex; gap:6px;
+    overflow-x:auto;
+    -webkit-overflow-scrolling:touch;
+    scrollbar-width:none;
   }
+  .tabs-inner::-webkit-scrollbar{ display:none; }
   .tabs a{
     display:inline-block;
+    flex-shrink:0;
+    white-space:nowrap;
     padding:14px 16px;
     font-family:'Oswald',sans-serif;
     font-size:13px; letter-spacing:1px; text-transform:uppercase;
@@ -178,6 +184,7 @@
     border-bottom:3px solid transparent;
   }
   .tabs a:hover{ color:var(--navy); border-bottom-color:var(--line); }
+  .tabs a.active{ color:var(--navy); border-bottom-color:var(--gold); font-weight:500; }
 
   /* ---------- Content ---------- */
   .content{ max-width:1080px; margin:0 auto; padding:40px 28px 100px; display:grid; grid-template-columns:1fr 300px; gap:44px; }
@@ -762,6 +769,25 @@
     document.getElementById('slidePrev').addEventListener('click', ()=> go(idx-1));
     document.getElementById('slideNext').addEventListener('click', ()=> go(idx+1));
     resetTimer();
+  })();
+
+  // Active tab highlighting as you scroll between sections
+  (function(){
+    const tabs = document.querySelectorAll('.tabs a');
+    const sections = Array.from(tabs).map(t => document.querySelector(t.getAttribute('href')));
+    function setActive(id){
+      tabs.forEach(t=>{
+        const isActive = t.getAttribute('href') === '#' + id;
+        t.classList.toggle('active', isActive);
+        if(isActive) t.scrollIntoView({ block:'nearest', inline:'center', behavior:'smooth' });
+      });
+    }
+    const observer = new IntersectionObserver((entries)=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting) setActive(entry.target.id);
+      });
+    }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
+    sections.forEach(s => { if(s) observer.observe(s); });
   })();
 
   document.getElementById('updatedDate').textContent = new Date().toLocaleDateString(undefined,{year:'numeric',month:'short',day:'numeric'});
